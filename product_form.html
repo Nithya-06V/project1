@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - ShopEasy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>{{ title }}</h1>
+            <p class="subtitle">Manage your product details</p>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <form method="POST">
+                <label for="name">Product name</label>
+                <input id="name" type="text" name="name" value="{{ product.get('name', '') }}" required>
+
+                <label for="price">Price</label>
+                <input id="price" type="number" name="price" min="0.01" step="0.01" value="{{ product.get('price', '') }}" required>
+
+                <label for="image">Image URL</label>
+                <input id="image" type="url" name="image" value="{{ product.get('image', '') }}" placeholder="https://example.com/image.jpg">
+
+                <div class="form-actions">
+                    <button type="submit">{{ button_text }}</button>
+                    <a class="cancel-btn" href="{{ url_for('home') }}">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
